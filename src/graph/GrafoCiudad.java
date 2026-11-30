@@ -1,4 +1,78 @@
 package graph;
 
+import model.Ubicacion;
+
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.stream.Stream;
+
 public class GrafoCiudad {
+    private HashMap<String, Ubicacion> ubicaciones;
+    private HashMap<String, HashMap<String, Double>> adyacencias;
+
+    GrafoCiudad(){
+        this.ubicaciones = new HashMap<>();
+        this.adyacencias = new HashMap<>();
+    }
+
+    public void agregarUbicacion(Ubicacion ubicacion){
+        if (ubicacion == null){
+            throw new IllegalArgumentException("La ubicacion no puede ser nula.");
+        }
+
+        String id = ubicacion.getId().trim().toUpperCase();
+
+        if (ubicaciones.containsKey(id)){
+            throw new IllegalArgumentException("Ya existe una ubicacion con el ID: "+ id);
+        }
+        ubicaciones.put(id, ubicacion);
+        adyacencias.putIfAbsent(id,new HashMap<>());
+    }
+
+    public void agregarConexion(String origenId, String destinoId, double distancia){
+        if (origenId == null || destinoId == null){
+            throw new IllegalArgumentException("Los IDs no pueden ser nulos");
+        }
+        String origen = origenId.trim().toUpperCase();
+        String destino = destinoId.trim().toUpperCase();
+
+        if (!existeUbicacion(origenId) || !existeUbicacion(destinoId)){
+            throw new IllegalArgumentException("Una o ambas rutas no existen en el mapa");
+        }
+
+        if (origen.equals(destino)){
+            throw new IllegalArgumentException("No se puede conectar la misma ubicacion");
+        }
+        if (distancia < 0) {
+            throw new IllegalArgumentException("La distancia no puede ser negativa");
+        }
+        adyacencias.get(origen).put(destino, distancia);
+        adyacencias.get(destino).put(origen, distancia);
+    }
+
+    public HashMap<String, Double> obtenerVecinos(String id) {
+        if (id == null) {
+            return new HashMap<>();
+        }
+        return adyacencias.getOrDefault(id.trim().toUpperCase(), new HashMap<>());
+    }
+
+    public boolean existeUbicacion( String id){
+        if (id == null) return  false;
+        return ubicaciones.containsKey(id.trim().toUpperCase());
+    }
+
+    public Ubicacion obtenerUbicacion(String id){
+        if (id == null) return null;
+        return ubicaciones.get(id.trim().toUpperCase());
+    }
+    public Collection<Ubicacion> obtenerTodasUbicaciones(){
+        return ubicaciones.values();
+    }
+
+    public void mostrarMapaTexto() {
+            //pendiente de investigar
+    }
+
 }
