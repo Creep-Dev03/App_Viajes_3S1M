@@ -12,7 +12,7 @@ public class Viaje {
     private double distancia;
     private EstadoViaje estado;
 
-    Viaje(int idViaje, Usuario usuario, Conductor conductor, Ubicacion origen, Ubicacion destino, List<Ubicacion> ruta, double distancia){
+    public Viaje(int idViaje, Usuario usuario, Conductor conductor, Ubicacion origen, Ubicacion destino, List<Ubicacion> ruta, double distancia){
         this.idViaje = idViaje;
         this.usuario = usuario;
         this.conductor = conductor;

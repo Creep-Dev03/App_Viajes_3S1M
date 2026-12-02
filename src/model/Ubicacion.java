@@ -4,7 +4,7 @@ public class Ubicacion {
     private String id;
     private String nombre;
 
-    Ubicacion(String id, String nombre){
+    public Ubicacion(String id, String nombre){
         this.id = id;
         this.nombre = nombre;
     }

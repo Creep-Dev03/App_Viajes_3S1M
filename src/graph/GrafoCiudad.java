@@ -11,7 +11,7 @@ public class GrafoCiudad {
     private HashMap<String, Ubicacion> ubicaciones;
     private HashMap<String, HashMap<String, Double>> adyacencias;
 
-    GrafoCiudad(){
+    public GrafoCiudad(){
         this.ubicaciones = new HashMap<>();
         this.adyacencias = new HashMap<>();
     }
