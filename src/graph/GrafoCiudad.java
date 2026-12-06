@@ -4,8 +4,7 @@ import model.Ubicacion;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.Locale;
-import java.util.stream.Stream;
+import java.util.Map;
 
 public class GrafoCiudad {
     private HashMap<String, Ubicacion> ubicaciones;
@@ -71,8 +70,22 @@ public class GrafoCiudad {
         return ubicaciones.values();
     }
 
-    public void mostrarMapaTexto() {
-            //pendiente de investigar
+    public String mostrarMapaTexto() {
+        StringBuilder sb = new StringBuilder("=== MAPA DE LA CIUDAD ===\n");
+        for (Ubicacion u : ubicaciones.values()) {
+            sb.append(u.getId()).append(" (").append(u.getNombre()).append(") -> ");
+            HashMap<String, Double> vecinos = adyacencias.get(u.getId());
+            if (vecinos == null || vecinos.isEmpty()) {
+                sb.append("Sin conexiones");
+            } else {
+                for (Map.Entry<String, Double> e : vecinos.entrySet()) {
+                    sb.append("[").append(e.getKey()).append(": ").append(e.getValue()).append(" km] ");
+                }
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
+
 
 }
