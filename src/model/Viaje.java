@@ -67,6 +67,8 @@ public class Viaje {
         return "Viaje #" + idViaje +
                 " | Usuario: " + usuario.getNombre() +
                 " | Conductor: " + conductor.getNombre() +
+                " | Origen: " + origen.getNombre() +
+                " | Destino: " + destino.getNombre() +
                 " | Ruta: " + formatearRuta() +
                 " | Distancia: " + distancia + " km" +
                 " | Estado: " + estado;
