@@ -15,12 +15,12 @@ public class DataSeeder {
                                             ConductorService conductorService, AuditoriaService auditoriaService) {
         // 1. Ubicaciones base (Tabla del Modulo 3)
         grafo.agregarUbicacion(new Ubicacion("A", "Centro"));
-        grafo.agregarUbicacion(new Ubicacion("B", "Hospital"));
-        grafo.agregarUbicacion(new Ubicacion("C", "Universidad"));
+        grafo.agregarUbicacion(new Ubicacion("B", "IMSS"));
+        grafo.agregarUbicacion(new Ubicacion("C", "Ites los Cabos"));
         grafo.agregarUbicacion(new Ubicacion("D", "Aeropuerto"));
-        grafo.agregarUbicacion(new Ubicacion("E", "Parque"));
-        grafo.agregarUbicacion(new Ubicacion("F", "Terminal"));
-        grafo.agregarUbicacion(new Ubicacion("G", "Mercado"));
+        grafo.agregarUbicacion(new Ubicacion("E", "Parque de villas"));
+        grafo.agregarUbicacion(new Ubicacion("F", "Soriana"));
+        grafo.agregarUbicacion(new Ubicacion("G", "Chedraui"));
 
         // 2. Conexiones bidireccionales (11 aristas)
         grafo.agregarConexion("A", "B", 4);
@@ -36,14 +36,14 @@ public class DataSeeder {
         grafo.agregarConexion("F", "G", 1);
 
         // 3. Usuarios de prueba (Verifica el orden de parametros con Ctrl + P en IntelliJ)
-        usuarioService.registrarUsuario(new Usuario(1001, "Ana Lopez", "6241001122", "ana@correo.com"));
-        usuarioService.registrarUsuario(new Usuario(1002, "Carlos Ruiz", "6242003344", "carlos@correo.com"));
-        usuarioService.registrarUsuario(new Usuario(1003, "Sofia Mendez", "6243005566", "sofia@correo.com"));
+        usuarioService.registrarUsuario(new Usuario(1, "Francisco Villanueva", "6241001122", "FV@correo.com"));
+        usuarioService.registrarUsuario(new Usuario(2, "Carlos tenoshi", "6242003344", "carlosTeno@correo.com"));
+        usuarioService.registrarUsuario(new Usuario(3, "tralalero tralala", "6243005566", "brainrot@correo.com"));
 
 // 4. Conductores de prueba (501 y 502 entran en orden FIFO a la cola)
-        conductorService.registrarConductor(new Conductor(501, "Homero Simpson", "6245011111", "Nissan Versa", "ABC-123"));
-        conductorService.registrarConductor(new Conductor(502, "Marge Bouvier", "6245022222", "Toyota Yaris", "XYZ-789"));
-        conductorService.registrarConductor(new Conductor(503, "Ned Flanders", "6245033333", "Chevrolet Aveo", "DEF-456"));
+        conductorService.registrarConductor(new Conductor(501, "Hugo gamez", "6245011111", "Nissan Versa", "ABC-123"));
+        conductorService.registrarConductor(new Conductor(502, "Damian Salinas", "6245022222", "Toyota Yaris", "XYZ-789"));
+        conductorService.registrarConductor(new Conductor(503, "Cristopher Usiel", "6245033333", "Totoya viejo", "DEF-677"));
 
         conductorService.conectarConductor(501);
         conductorService.conectarConductor(502);
