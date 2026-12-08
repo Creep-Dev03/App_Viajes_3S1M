@@ -80,7 +80,7 @@ App_Viajes_3S1M/
 
 ```bash
 # 1. Clonar el repositorio
-git clone [https://github.com/Creep-Dev03/app_viajes_3s1m.git](https://github.com/Creep-Dev03/app_viajes_3s1m.git)
+git clone https://github.com/Creep-Dev03/app_viajes_3s1m.git
 cd app_viajes_3s1m
 
 # 2. Compilar todas las clases hacia el directorio out/
