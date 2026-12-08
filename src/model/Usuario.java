@@ -1,5 +1,9 @@
 package model;
 
+/**
+ * Representa a un pasajero registrado que puede solicitar viajes y consultar su historial.
+ */
+
 public class Usuario extends Persona{
     private String correo;
 

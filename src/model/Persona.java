@@ -1,5 +1,9 @@
 package model;
 
+/**
+ * Clase base abstracta que encapsula los datos comunes de cualquier actor del sistema.
+ */
+
 public abstract class Persona {
     protected int id;
     protected String nombre;

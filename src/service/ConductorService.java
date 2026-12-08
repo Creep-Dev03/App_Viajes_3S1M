@@ -1,5 +1,10 @@
 package service;
 
+/**
+ * Administra el catalogo general de conductores (ArrayList) y la fila de turnos
+ * disponibles bajo el principio FIFO (Queue implementada con LinkedList).
+ */
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -35,6 +40,9 @@ public class ConductorService {
         return null;
     }
 
+    /**
+     * Cambia el estado del conductor a DISPONIBLE y lo forma al final de la cola (.offer).
+     */
     public void conectarConductor(int id) {
         Conductor c = buscarPorId(id);
         if (c == null) {
@@ -50,6 +58,10 @@ public class ConductorService {
         colaDisponibles.offer(c);
     }
 
+    /**
+     * Extrae al conductor que lleva mas tiempo esperando al frente de la cola (.poll).
+     * @return Conductor asignado, o null si la cola esta vacia.
+     */
     public Conductor asignarSiguienteConductor() {
         Conductor asignado = colaDisponibles.poll();
         if (asignado != null) {
@@ -58,6 +70,9 @@ public class ConductorService {
         return asignado;
     }
 
+    /**
+     * Marca al conductor como DISPONIBLE al finalizar un viaje y lo reincorpora al final de la fila.
+     */
     public void liberarConductor(Conductor conductor) {
         if (conductor == null) return;
         conductor.setEstado(EstadoConductor.DISPONIBLE);

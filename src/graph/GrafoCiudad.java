@@ -1,5 +1,10 @@
 package graph;
 
+/**
+ * Representa el mapa de la ciudad como un grafo ponderado no dirigido.
+ * Usa un HashMap de ubicaciones y un HashMap anidado para almacenar vecinos y distancias en km.
+ */
+
 import model.Ubicacion;
 
 import java.util.Collection;
@@ -29,6 +34,12 @@ public class GrafoCiudad {
         adyacencias.putIfAbsent(id,new HashMap<>());
     }
 
+    /**
+            * Registra una calle bidireccional entre dos ubicaciones existentes.
+            * @param origenId ID del punto de partida.
+            * @param destinoId ID del punto de llegada.
+            * @param distancia Peso de la arista en kilometros (debe ser >= 0).
+            */
     public void agregarConexion(String origenId, String destinoId, double distancia){
         if (origenId == null || destinoId == null){
             throw new IllegalArgumentException("Los IDs no pueden ser nulos");

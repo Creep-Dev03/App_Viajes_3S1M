@@ -1,5 +1,10 @@
 package util;
 
+/**
+ * Carga automaticamente las ubicaciones base (A-G), las 11 conexiones bidireccionales,
+ * usuarios de prueba y conductores iniciales en la cola al arrancar el sistema.
+ */
+
 import graph.GrafoCiudad;
 import model.Conductor;
 import model.EstadoConductor;

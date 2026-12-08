@@ -1,5 +1,10 @@
 package model;
 
+/**
+ * Representa un vertice o punto de interes dentro del grafo de la ciudad,
+ * identificado por una clave unica (ej. "A") y su nombre descriptivo.
+ */
+
 public class Ubicacion {
     private String id;
     private String nombre;

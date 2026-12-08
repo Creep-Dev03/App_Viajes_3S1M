@@ -1,5 +1,10 @@
 package ui;
 
+/**
+ * Interfaz de usuario en consola con las 10 opciones principales del sistema.
+ * Delega toda la logica de negocio y calculo de rutas a la capa de servicios.
+ */
+
 import graph.DijkstraEngine;
 import graph.GrafoCiudad;
 import graph.ResultadoRuta;
@@ -248,6 +253,7 @@ public class MenuConsola {
         System.out.println("Ruta encontrada:");
         System.out.println("  " + formatearRuta(viaje.getRuta()));
         System.out.println("Distancia total: " + viaje.getDistancia() + " km");
+        System.out.println("Costo total del viaje: $" + String.format("%.2f", viaje.getCosto()));
         System.out.println("=========================");
         System.out.println("VIAJE REGISTRADO");
         System.out.println("ID del viaje: " + viaje.getIdViaje());
@@ -329,6 +335,7 @@ public class MenuConsola {
         System.out.println("Viajes totales registrados: " + viajeService.listarTodosLosViajes().size());
         System.out.println("Viajes activos ahora: " + viajeService.listarViajesActivos().size());
         System.out.println("Distancia total acumulada (completados): " + viajeService.calcularDistanciaTotalRecorrida() + " km");
+        System.out.println("Ingresos totales generados (completados): $" + String.format("%.2f", viajeService.calcularIngresosTotales()));
         System.out.println("Operaciones auditadas: " + auditoriaService.totalOperaciones());
     }
 

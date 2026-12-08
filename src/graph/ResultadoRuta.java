@@ -1,5 +1,11 @@
 package graph;
 
+/**
+ * Encapsula el resultado de ejecutar el algoritmo de Dijkstra entre dos ubicaciones.
+ * Almacena la secuencia ordenada de nodos, la distancia total en kilometros
+ * y una bandera que indica si existe un camino valido entre origen y destino.
+ */
+
 import java.util.List;
 import model.Ubicacion;
 

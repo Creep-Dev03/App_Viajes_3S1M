@@ -1,3 +1,8 @@
+/**
+ * Punto de entrada de la aplicacion. Inicializa el grafo, los servicios,
+ * ejecuta la precarga de datos y lanza el menu interactivo en consola.
+ */
+
 import graph.DijkstraEngine;
 import graph.GrafoCiudad;
 import service.AuditoriaService;

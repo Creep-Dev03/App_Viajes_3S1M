@@ -1,5 +1,10 @@
 package service;
 
+/**
+ * Bitacora del sistema respaldada por una pila (Stack) que registra las acciones
+ * con marca de tiempo para consultar siempre las ultimas operaciones primero.
+ */
+
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;

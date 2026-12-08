@@ -1,5 +1,10 @@
 package util;
 
+/**
+ * Encapsula la lectura por consola con Scanner manejando excepciones de formato
+ * para evitar cierres inesperados o saltos de linea residuales en el buffer.
+ */
+
 import java.util.Scanner;
 
 public class InputValidator {

@@ -1,5 +1,10 @@
 package model;
 
+/**
+ * Registra toda la informacion de un traslado: usuario, conductor asignado,
+ * ruta optima calculada por Dijkstra, distancia total y estado actual.
+ */
+
 import java.util.List;
 
 public class Viaje {
@@ -11,8 +16,10 @@ public class Viaje {
     private List<Ubicacion> ruta;
     private double distancia;
     private EstadoViaje estado;
+    private double costo;
 
-    public Viaje(int idViaje, Usuario usuario, Conductor conductor, Ubicacion origen, Ubicacion destino, List<Ubicacion> ruta, double distancia){
+    public Viaje(int idViaje, Usuario usuario, Conductor conductor, Ubicacion origen,
+                 Ubicacion destino, List<Ubicacion> ruta, double distancia, double costo){
         this.idViaje = idViaje;
         this.usuario = usuario;
         this.conductor = conductor;
@@ -21,6 +28,7 @@ public class Viaje {
         this.ruta = ruta;
         this.distancia = distancia;
         this.estado = EstadoViaje.ASIGNADO;
+        this.costo = costo;
     }
 
     public int getIdViaje() {
@@ -51,6 +59,10 @@ public class Viaje {
         this.estado = estado;
     }
 
+    public double getCosto() {
+        return costo;
+    }
+
     private String formatearRuta() {
         if (ruta == null || ruta.isEmpty()) return "Sin ruta";
         StringBuilder sb = new StringBuilder();
@@ -71,6 +83,7 @@ public class Viaje {
                 " | Destino: " + destino.getNombre() +
                 " | Ruta: " + formatearRuta() +
                 " | Distancia: " + distancia + " km" +
+                " | Costo: $" + String.format("%.2f", costo) +
                 " | Estado: " + estado;
     }
 }

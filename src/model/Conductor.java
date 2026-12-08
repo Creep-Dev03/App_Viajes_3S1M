@@ -1,5 +1,9 @@
 package model;
 
+/**
+ * Representa a un chofer registrado con su vehiculo y estado operativo en la plataforma.
+ */
+
 public class Conductor extends  Persona {
     private String vehiculo;
     private String placas;

@@ -1,11 +1,23 @@
 package graph;
 
+/**
+ * Implementacion manual del algoritmo de Dijkstra para encontrar la ruta de menor distancia.
+ */
+
 import java.util.*;
 
 import model.Ubicacion;
 
 public class DijkstraEngine {
 
+    /**
+     * Calcula la ruta optima entre origen y destino usando tablas de distancias,
+     * predecesores y un conjunto de nodos visitados.
+     * @param grafo Grafo de la ciudad con nodos y pesos.
+     * @param origenId Identificador de salida.
+     * @param destinoId Identificador de destino.
+     * @return ResultadoRuta con la lista ordenada de ubicaciones, distancia total y bandera de exito.
+     */
     public ResultadoRuta calcularRutaMasCorta(GrafoCiudad grafo, String origenId, String destinoId) {
        if (origenId == null || destinoId == null){
            throw new IllegalArgumentException("Los ids no puede ser nulos");
@@ -22,7 +34,6 @@ public class DijkstraEngine {
         HashMap<String, String> predecesores = new HashMap<>();
         HashSet<String> visitados = new HashSet<>();
 
-        // TODO 1: Recorre grafo.obtenerTodasUbicaciones() y pon todas en distancias
         for (Ubicacion u : grafo.obtenerTodasUbicaciones()){
             //inicia nodos con distancia infinita
             distancias.put(u.getId(),Double.POSITIVE_INFINITY);
@@ -30,8 +41,6 @@ public class DijkstraEngine {
 
         distancias.put(origen, 0.0); //sobreescribe el  origen con distancia 0.0
 
-
-        // TODO 2: Ciclo while(true)
             while (true){
                 String nodoActual = null;
                 double menorDistancia = Double.POSITIVE_INFINITY;
@@ -57,7 +66,6 @@ public class DijkstraEngine {
                 }
                 visitados.add(nodoActual); //en caso de no ser = a destino lo añadimos al nodo actual
 
-                // TODO 3 (dentro del mismo while): Relajar vecinos de 'actual'
                 //recorrer cada vecino para saber si es la distancia más corta
                 for (Map.Entry<String, Double> vecino : grafo.obtenerVecinos(nodoActual).entrySet()){
                     //por cada vecino obtener su valor
@@ -77,7 +85,6 @@ public class DijkstraEngine {
                 }
             }
 
-        // TODO 4: Reconstruir la ruta
         if (distancias.get(destino) == Double.POSITIVE_INFINITY){
             return  new ResultadoRuta(new ArrayList<>(),0.0, false);
         }

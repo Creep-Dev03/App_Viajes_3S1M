@@ -1,5 +1,10 @@
 package service;
 
+/**
+ * Orquesta el ciclo de vida de los viajes: valida datos, consulta a DijkstraEngine,
+ * asigna conductor desde ConductorService y apila historiales en orden LIFO.
+ */
+
 import graph.DijkstraEngine;
 import graph.GrafoCiudad;
 import graph.ResultadoRuta;
@@ -13,6 +18,8 @@ import model.Usuario;
 import model.Viaje;
 
 public class ViajeService {
+    private static final double TARIFA_BASE = 20.0;
+    private static final double COSTO_POR_KM = 8.5;
     private GrafoCiudad grafo;
     private DijkstraEngine dijkstra;
     private UsuarioService usuarioService;
@@ -36,6 +43,7 @@ public class ViajeService {
 
     public Viaje solicitarViaje(int usuarioId, String origenId, String destinoId) {
         Usuario usuario = usuarioService.buscarPorId(usuarioId);
+
         if (usuario == null) {
             throw new IllegalArgumentException("No existe un usuario con ID: " + usuarioId);
         }
@@ -62,6 +70,9 @@ public class ViajeService {
             throw new IllegalStateException("No hay conductores disponibles en este momento.");
         }
 
+        double distancia = resultado.getDistanciaTotal();
+        double costo = TARIFA_BASE + (distancia * COSTO_POR_KM);
+
         // 3. Crear viaje con los 8 atributos exactos de la rubrica
         Viaje nuevoViaje = new Viaje(
                 siguienteIdViaje++,
@@ -70,7 +81,8 @@ public class ViajeService {
                 grafo.obtenerUbicacion(origen),
                 grafo.obtenerUbicacion(destino),
                 resultado.getRuta(),
-                resultado.getDistanciaTotal()
+                distancia,
+                costo
         );
         nuevoViaje.setEstado(EstadoViaje.ASIGNADO);
 
@@ -105,7 +117,10 @@ public class ViajeService {
         return null;
     }
 
-    // Implementacion exacta de la rubrica: recorre la lista, apila en Stack y extrae en orden LIFO
+    /**
+     * Filtra los viajes de un usuario y los apila en un Stack para devolverlos
+     * del mas reciente al mas antiguo (LIFO).
+     */
     public List<Viaje> obtenerHistorialUsuario(int usuarioId) {
         Stack<Viaje> pilaHistorial = new Stack<>();
         for (Viaje v : viajesRegistrados) {
@@ -169,4 +184,17 @@ public class ViajeService {
         }
         return totalKm;
     }
+
+    public double calcularIngresosTotales() {
+        double totalIngresos = 0.0;
+        for (Viaje v : viajesRegistrados) {
+            if (v.getEstado() == EstadoViaje.COMPLETADO) {
+                totalIngresos += v.getCosto();
+            }
+        }
+        return totalIngresos;
+    }
+
+
+
 }
